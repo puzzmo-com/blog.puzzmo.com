@@ -64,7 +64,7 @@ It seems like while the [Artsy Omakase](https://deepwiki.com/artsy/artsy.github.
 
 So, in the 2024 I went and audited to Artsy's server-side rendering (SSR) framework built into the core of it's application: [Force](https://github.com/artsy/force). I took notes, asked alumni and current Artsy folks what they'd do differently and started to build a [server-side rendering example](https://github.com/orta/relay-vite-ssr-example) which baked in the assumption of you using the the Artsy Omakase.
 
-With that example as a baseline, the next server-side app we were building was going to act as the test-case for this new SSR framework. That turned out to be some prototypes I made when talking with the New Yorker, and those eventually turned into the base for the first implementation of Puzzmo Workshop and a separate library called Tapped for the SSR.
+With that example as a baseline, the next server-side app we were building was going to act as the test-case for this new SSR framework. That turned out to be some prototypes I made when talking with the New Yorker, and those eventually turned into the base for the first implementation of Puzzmo Workshop and a separate library called [Tapped](https://github.com/puzzmo-com/Tapped#tapped) for handling the SSR only.
 
 With Tapped now existing and not having any obvious blockers, I started the work to migrate off React Native and that eventually unblocked moving Puzzmo over to a server-side framework. It just didn't feel worth trying to manage React Native complications also on the server, too many abstractions!
 

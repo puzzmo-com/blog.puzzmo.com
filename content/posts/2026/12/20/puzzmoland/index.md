@@ -30,7 +30,7 @@ That's when it started falling into my purview and I joined the project. So, let
 
 The data-models for Puzzmo really didn't anticipate a world where there isn't an exclusive puzzle for the game to boot up with. So we first spec'd out the bootstrapping process for a game to handle not being given a puzzle to work with.
 
-As none of the games we planned to ship are curatorial we could re-use our existing puzzle pool (basically blob storage with thousands of pre-generated puzzle definitions) systems to defining the amount of possible puzzles (in Solitaire's case: shuffles.)
+As none of the games we planned to ship are curatorial we could re-use our existing puzzle pool system (basically blob storage with thousands of pre-generated puzzle definitions) to define the amount of possible puzzles (in Solitaire's case: shuffles.)
 
 Then we needed a new format for data storage: we don't really have a 'user <-> game' storage system, mainly just 'user <-> puzzle' (general gameplay state) and so we needed to figure out that infrastructure.
 
@@ -91,13 +91,13 @@ This gives our editors a chance to be involved, and also a way for us to be able
 
 When Puzzmo was originally architected we had two rendering paths for a game: the full game engine, and a small SVG thumbnail. The SVG thumbnail lives in a separate JS bundle which doesn't need all the game assets (like wordlists etc) to show a representation of the current puzzle. It's how we do our homepage.
 
-Our first pass for rendering the background players was to re-use the SVG thumbnails and render those every so often for updates. This worked, then we tried to solve animation in this space and things really started to get messy.
+Our first pass for rendering the other players was to re-use the SVG thumbnails and render those every so often for updates. This worked, then we tried to solve animation in this space and things really started to get messy.
 
 I took our first shot at it by adding an animation declaration system to the SVGs and a `key`, then adding a reconciler which looked at the differences between two SVG renders and then apply CSS animations/transforms to the shapes to make it move.
 
 This trade-off was great (same rendering path, games can opt-in to support for animations by adding attributes) but what wasn't great was the performance of both the CSS animations on large SVGs (face cards), security was dubious (we need the same origin or we're parsing and unparsing the SVG to text to do any work) and a lot of main-thread reconciliation work.
 
-This technique only lasted a week or so before we called it on this technique. Gary then pitched an alternative which first re-used the reconciler then eventually dropped the SVG renderer entirely.
+This technique only lasted a week or two before we called it on this technique. Gary then pitched an alternative which first re-used the reconciler then eventually dropped the SVG renderer entirely.
 
 Gary's alternative was to add a third renderer which is only used for PMMGs. This renderer acts more like a small state machine for representing small SVGs in a `<canvas />`. His technique would could draw the SVGs into re-usable sprites on an off-screen worker, then the thumbnail code from the game describes the sprites and their transforms.
 
@@ -110,7 +110,7 @@ Or how our solitaire renderer works:
 It's safe to say that I wasn't wild on adding a third renderer for game developers to manage but this technique really nails a bunch of issues:
 
 - Game code is fully sandboxed in null origin workers
-- Canvas rendering is very fast, it looked to be about 25 times faster
+- Canvas rendering is very fast, it looked to be about 8x times faster
 - Canvas rendering can also be moved to a background thread
 - We only work with re-usable bitmaps, so the memory for 52 cards was significantly smaller
 
@@ -123,3 +123,9 @@ We settled on Puzzmoland quite late in the process ('unlimited' and 'infinite' w
 {{< iframe-when-visible src="puzzmoland.puzzmo.com/" title="Puzzmoland, a little 3D world of characters wandering about and playing games" height="480px" themed="true" >}}
 
 I wanted to give Zach and [Andy](https://www.mobygames.com/person/230907/andrew-hull/) the freedom to iterate on the background for the Puzzmoland lobby independent of the complicated deploy / CI infra for Puzzmo, and so it lives as its own little static-site over at <https://puzzmoland.puzzmo.com> and we simply iframe it in the application.
+
+## Migration
+
+Given how successful (not) solitaire was we needed a path to have a user bring over their progress to Puzzmoland. This was both a lot of work, but also not. A lot of my work in this space was trying to figure out how the two very different systems could work together. In the end, because they both used the same game engine, I could rely on re-running each stored gameplay to fill up a user's fact buckets in Puzzmoland and then simply trust that the achievements unlocked were indeed legitimate and directly ported the unlocked state for our corresponding achievement definitions.
+
+This gave an around 90-95% parity, which is certainly good enough for most folks without breaking the back of the server-side implementation to try and replicate every possible feature of a freeform system.
