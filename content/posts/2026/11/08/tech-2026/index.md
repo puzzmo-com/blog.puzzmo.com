@@ -190,7 +190,11 @@ This new xd version means we (Puzzmo) don't have a forked implementation, and I 
 
 ## Allowing a Second Language in The Stack
 
-- Accepting Rust as a 2nd language
+I've been pretty adamant about only have TypeScript inside Puzzmo, I'm not deeply against other languages but I have seen cases where someone gets to use their pet languages and no-one else is too interested in working in that space at prior jobs. So, it really took a cultural shift in JavaScript toolmakers that Rust is a good systems language and should be respected. We use it via Vite, Relay Compiler, Turborepo, SWC, oxlint and StyleX - that's like nearly all of our core tools!
+
+I tested the water a bit back in 2024 by making a "TypeScript type to Swift struct" conversion tool for the iOS native app. _Yes_, I was forced to include Swift in the codebase but that's basically non-negotiable for interacting with iOS. This was in the pre-Agent LLM days, so I had to learn all the tooling and culture for Rust myself.
+
+This was useful when I was reflecting that maybe we would need to build our JavaScript isolates system in a native language. Trying to evaluate JavaScript safely is tricky to do from _inside_ JavaScript, so maybe we have an isolates system which interacts with v8 from Rust? After exploring the space, I didn't go that route but it kinda broke my seal on mentally allowing Rust.
 
 Scale: about 1,600 merged PRs, workspaces 19 → 35, Prisma models 78 → 105, and CLAUDE.md files 1 → 27.
 
