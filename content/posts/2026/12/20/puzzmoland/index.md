@@ -118,4 +118,8 @@ The game code is very reasonable to work with but quite foreign to web developer
 
 ## "Puzzmoland"
 
-We settled on Puzzmoland quite late in the process ('unlimited', 'infinite', '')
+We settled on Puzzmoland quite late in the process ('unlimited' and 'infinite' were in the running.) Zach offered the name in a standup, and I threw it into the app the next day to see if it fits. The day after that, Zach dropped a rough implementation of the lobby background and I was bowled over:
+
+{{< iframe-when-visible src="puzzmoland.puzzmo.com/" title="Puzzmoland, a little 3D world of characters wandering about and playing games" height="480px" themed="true" >}}
+
+I wanted to give Zach and [Andy](https://www.mobygames.com/person/230907/andrew-hull/) the freedom to iterate on the background for the Puzzmoland lobby independent of the complicated deploy / CI infra for Puzzmo, and so it lives as its own little static-site over at <https://puzzmoland.puzzmo.com> and we simply iframe it in the application.
