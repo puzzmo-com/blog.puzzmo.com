@@ -7,9 +7,9 @@ theme = "outlook-hayesy-beta"
 +++
 
 
-Well, here we are again. Another trip around the sun! This year has been a real strange one. Like last year, a significant amount of work has been going on for stuff that is behind the scenes but we did get a burst of user-facing activity via the Jubilee.
+Well, here we are again. Another trip around the sun! This year has been a real strange one. Like last year, a significant amount of work has been going on for stuff that is behind the scenes but we did get a burst of user-facing activity via the Jubilee and end of year.
 
-We're now 1.5 years into the Claude Code era, and that has all sorts of interesting trade-offs: we're still the same size in terms of engineers, but we can pull off a more complicated architectural setup
+We're now 1.5 years into the Claude Code era of programming, and that has all sorts of interesting trade-offs: we're still the same size in terms of engineers, but we can pull off a more complicated architectural setup between us all.
 
 If last year was a trend of trying to move off systems in the Puzzmo frontend, this year has been trying to consolidate and own all of our systems on the backend.
 
@@ -23,6 +23,8 @@ Then there's just a bunch of stuff which has not really hit the public around pr
 Finally, there has been a substantial amount of work on the space of trying to allow more team members to be able to contribute code in spaces where previously it was out-of-reach due to technical constraints or stability concerns.
 
 ## Backend Moves
+
+{{< iframe src="/architecture/index.html" title="Puzzmo's architecture in 2025 and 2026, and what changed" height="90vh" wide="true" >}}
 
 ### Nakama -> live.puzzmo.com
 
@@ -56,27 +58,25 @@ I had a few goals in mind with this one, and it's taken a few years to get here:
 - Replace Vercel middleware with native hooks for things like OpenGraph tags
 - Allow for server-side queries for our Relay queries
 
-I wanted to be able to server render our pages, but I'm not that excited about a lot of the machinery involved in the new React Server Components APIs. When I audited existing frameworks for server-side rendering, I was looking to take on an incredible amount of client, server and tooling (types) surface area.
+I wanted to be able to server render our pages, but I'm not that excited about a lot of the machinery involved in the React Server Components APIs. When I audited existing frameworks for server-side rendering, I was looking to take on an incredible amount of client, server and tooling (types) surface area for API's which overlapped considerably with Relay's.
 
-Then after that, it seems like while the [Artsy Omakase](https://deepwiki.com/artsy/artsy.github.io/3.3-omakase-technology-stack) stack is solid - it's just not popular enough for other people to be making great integrations with their existing server-side infra.
+It seems like while the [Artsy Omakase](https://deepwiki.com/artsy/artsy.github.io/3.3-omakase-technology-stack) stack is solid - it's just not popular enough for other people to be making great integrations with their existing server-side infra.
 
 So, in the 2024 I went and audited to Artsy's server-side rendering (SSR) framework built into the core of it's application: [Force](https://github.com/artsy/force). I took notes, asked alumni and current Artsy folks what they'd do differently and started to build a [server-side rendering example](https://github.com/orta/relay-vite-ssr-example) which baked in the assumption of you using the the Artsy Omakase.
 
 With that example as a baseline, the next server-side app we were building was going to act as the test-case for this new SSR framework. That turned out to be some prototypes I made when talking with the New Yorker, and those eventually turned into the base for the first implementation of Puzzmo Workshop and a separate library called Tapped for the SSR.
 
-With Tapped now existing and not having any obvious blockers I started the work migrate off React Native and that eventually unblocked moving Puzzmo over to a server-side framework. It just didn't feel worth trying to manage React Native complications also on the server, too many abstractions!
+With Tapped now existing and not having any obvious blockers, I started the work to migrate off React Native and that eventually unblocked moving Puzzmo over to a server-side framework. It just didn't feel worth trying to manage React Native complications also on the server, too many abstractions!
 
-It took a long while for me to come back and get my hands dirty in building out the second implementation of Workshop which gave tapped all the necessary features and routing options to handle all the edge cases of a pretty mature codebase.
+It took a long while for me to come back and get my hands dirty in building out the second implementation of Workshop which gave tapped all the necessary features and routing options to handle all the edge cases for a pretty mature codebase. I feel like I haven't had to go down to the Tapped level abstraction in many months.
 
-The server-side rendering PR is our (current) longest running PR at just under a year of work every few months (it was more of a weekend project for me.)
+The 'convert to server-side rendering' PR is our (current) longest running PR at just under a year of work every few months! Landing SSR came with some very drastic perf improvements: loading the homepage of Puzzmo went down from about 3-4 seconds, to 0.5 seconds.
 
-Landing SSR came with some very drastic perf improvements: loading the homepage of Puzzmo went down from about 3-4 seconds, to 0.5 seconds.
+It also came with an interesting downside in that the daily changeover started to crash once again because so many clients were (quickly) connecting instantly because we have a 'reload people on the homepage' feature and also all caches need to be evicted etc. This hasn't happened since Gary discovered that we were re-creating the whole GraphQL API per-request.
 
-It also came with an interesting downside in that the daily changeover started to crash once again because so many clients were (quickly) connecting instantly because we have a 'reload people on the homepage' feature and also all caches need to be evicted etc.
+It took me and Gary a week or two to hammer out enough API and db performance overhead that we didn't get downtime for 5-10m each morning at daily puzzle changeover.
 
-It took me and Gary a week or two to hammer out enough API and db performance overhead that we didn't get downtime for 5-10m each morning.
-
-One surprising win, is that our server bills roughly halfed when switching over to Render. Mostly bandwidth costs, I assume because render uses the Cloudflare cache vs vercel needs to run middleware across all requests.
+One surprising win, is that our server bills roughly halfed when switching over to Render from Vercel. Mostly bandwidth costs, I assume because render uses the Cloudflare cache vs Vercel needing to run middleware across all requests to do opengraph stuff.
 
 ## Making Puzzles, making Games
 
@@ -90,15 +90,15 @@ My internal pitch last October was: we make a new platform for Crossword editors
 
 ### SDK and Simulator
 
-All new games this year shipped using the new Puzzmo SDK, and I expect by the end of December I'll have finished migrating all prior games (only 6 more to go!)
+All new games this year shipped using the new Puzzmo SDK, and I expect by the end of December I'll have finished migrating all prior games (~~only 6 more to go!~~ All of them have a PR now)
 
 While we got a lot of value from React + Redux for our games, it's not realistic to expect others to use the same technical foundations. So, the Puzzmo SDK can go as low-abstraction as a `<script>` tag, but for our usage it's a mix of a Vite plugin and an npm import for the SDK.
 
-The SDK therefore aims to feel much closer to a web 1.0 library: event emitters, callbacks and string in/out. It comes with no state or framework style opinions.
+The SDK therefore aims to feel much closer to a web 1.0 library: event emitters, callbacks and string in/out. It comes with no state or framework style opinions and is flexible enough to work with something like pico8 or Godot if needed.
 
-This meant that a lot of our prototypes games are first built entirely in a single `index.html` `<script>`.
+This simplicity meant that a lot of our prototypes games are first built entirely in a single `index.html` with a `<script>` using an agent like Claude Code or Codex.
 
-The Vite plugin is useful because it injects the Puzzmo simulator into the document in development builds. Meaning it will act as Puzzmo would act, greatly reducing the need for others to maintain a custom environment.
+I consolidated all build infra into Vite plugins, which is useful because we can use it to inject a Puzzmo simulator into the document in development builds. The simulator is an re-write of the games jig with a focus on portability. The simulator will respond and send the same types of messages Puzzmo would - but inside the same DOM, greatly reducing the need for others to maintain a custom environment.
 
 There's a pretty extensive SDK documentation and guides for people making games which I've been writing over the last year.
 
@@ -108,9 +108,9 @@ Our first version of workshop was built with the help of the Boston Globe, [Sama
 
 At the same time, Zach and I had been building separate infrastructure for handling game development which was separated from puzzle management. Sorta like how apple has developer.apple.com and the appstoreconnect.apple.com.
 
-We released Headline Shuffle, Ribbit and Hue Complete Me using this infrastructure and the new SDK. That meant rolling out uploading systems, new ways to bootstrap a game at runtime, migrating hard-coded systems which were previously handled by game plugins into db and deed driven systems which could be handled by game devs and building new game previewing systems.
+We released Headline Shuffle, Ribbit and Hue Complete Me using this infrastructure and the new SDK. That meant rolling out uploading systems, new ways to bootstrap a game, migrating more hard-coded systems which were previously handled by game plugins into db and building more deed-driven systems which moved more control to game devs and building new game previewing systems.
 
-Once the Boston Globe had launched, we look at the two sets of infrastructure and concluded that it's a simpler world if there's just one "Workshop" concept.
+Once the Boston Globe had launched, we look at the two sets of infrastructure and concluded that it's a simpler world if there's just one "Workshop" concept and consolidated on the game development codebase.
 
 ### Losing Trust
 
@@ -119,11 +119,11 @@ When you start to bake in the assumption that you don't trust the code in your a
 Some key changes I have made in the last year:
 
 - The per-game thumbnails now have their code evaluated on a null-origin iframe, and the same for displaying the SVG it outputs
-- Games are given a per-team `<team>.puzzmo-game-assets.com` URL so that they dont't have access to puzzmo.com
+- Games are given a per-team `<team>.puzzmo-game-assets.com` URL so that they don't have access to puzzmo.com's cookies etc
 - We have a new isolates server which is a mix of Rust and TypeScript which acts as a queuing system for isolated short-term JavaScript evaluation
 - All server-side thumbnail rendering in OpenGraph calls happens via the isolate system
 
-Things which were traditionally 'just run in the browser' now assume potential malicious intent.
+Things which were traditionally 'just run in the browser' for us now assume potential malicious intent.
 
 ### Bringing info to the Game Developer
 
@@ -146,7 +146,7 @@ Getting a game ready to launch:
 - `set_game_features`: ticks features off that checklist, but only once they've actually shipped.
 - `get_game_help`: returns the game's how-to-play page, whether it's still the template, and two Puzzmo help pages to model it on.
 
-Managing your puzzles:
+Managing your daily puzzles:
 
 Puzzles
 
@@ -156,21 +156,39 @@ Puzzles
 - `get_puzzle_schedule`: shows whether daily scheduling is running, what's queued, and which upcoming days have no puzzle.
 - `remove_pool_puzzles`: takes puzzles out of the pool before they're scheduled.
 
+Building a PMMG:
+
+We've been trying to ensure that that working with the MCP should be on par with using the Workshop UI for building a PMMG
+
+- `get_achievements_status`: what your game measures, every achievement with its rule and any problems with it, and what to do next.
+- `get_achievement_genres`: the genres which share achievements across games (like `cards`), and what your game needs to report for those to unlock.
+- `list_achievement_rounds`: the last ten rounds each team member played, how they ended and what they unlocked.
+- `explain_round`: goes through one round step by step to say why an achievement did or didn't unlock.
+- `evaluate_expression`: tries out a draft achievement rule against your team's real rounds.
+- `replay_round`: runs those rounds through a new build to see which achievements would change before you ship it.
+- `validate_achievements`: checks a drafted achievements file for problems, without changing anything.
+- `propose_achievements`: puts that file up for review in Workshop, like a pull request. Nothing reaches players until someone merges it.
+- `get_achievement_proposal`: reads back the reviewers' comments so the agent can make changes and propose again.
+
 I've found that can I often answer 'Did you ask Claude/Codex in that project?' when people ask me about how different parts of the leaderboard, user storage, completion sidebar info, tutorials etc.
 
 ## The Crossword
 
 Our Crossword hit a level of gameplay-stability this year, but has a near constant need for tweaks for platform-level cases. Settings which we don't really want to ship to Puzzmo users, novel ways to handle attribution, different layouts, hidden buttons, keyboard settings, custom fonts & colours etc.
 
-So, I took the Crossword to be the first original Puzzmo game to be ported to the SDK and to migrate it into the Puzzmo monorepo, along with the opengraph renderer and printing servers.
+This made it a strange game for our games team to maintain, the adjustments weren't coming from inside the house and it was hard for them to schedule or understand the work needed.
 
-It was a complicated port to the SDK, as the Crossword used almost all of our core platform features (including a bunch we don't want to make available to the public) but with some patience, and some test deploys outside of US timezones we eventually got it migrated and the responsibilities for maintaining the Crossword now lives with the "app" team instead of the "game" team.
+So, after having successfully shipped two games using the SDK with Zach (Ribbit and Hue Complete Me) I took the Crossword to be the first "original" Puzzmo game which should be ported to the SDK. In the process, I could migrate it into the Puzzmo monorepo, along with some of the servers which re-used its code: the opengraph renderer and printing servers.
 
-This year also had me working on a 6 month project to really nail down the xd crossword format that we've been using and extending. I chatted with [Ryan Fitzgerald](https://github.com/rf-) (who maintains [Ingrid](https://ingrid.cx), a popular modern Crossword construction tool) about what it could mean to make the file format be useful for both players and editors.
+It was a complicated port to the SDK, as the Crossword used almost all of our core platform features (including a bunch we don't want to make available to the public in the DSK) but with some patience, and many test deploys outside of US timezones we eventually got it migrated and the responsibilities for maintaining the Crossword now lives with the app team instead of the game team.
 
-We worked with Saul, the original spec creator, on a shape for a version 4 of the format. Then [Alex DeJarnett](https://github.com/alexdej), [flat-tiger](https://github.com/flat-tiger) (yep) and [Michael Camilleri](https://github.com/pyrmont) got involved in trying to really firm up the spec. At the rate at we're going it should be ready by the end of December.
+Related, this year also had me working on a 6 month project to really nail down the xd crossword format that we've been using and extending. I chatted with [Ryan Fitzgerald](https://github.com/rf-) (who maintains [Ingrid](https://ingrid.cx), a popular modern Crossword construction tool) about what it could mean to make the file format be useful for both players and editors.
 
-This version means we (Puzzmo) don't have a forked implementation, and I think we've really worked through the problem domain very thoroughly and have a really great, readable way to describe all of the Crosswords which have been archived, and all of the ones in the Puzzmo database.
+We worked with [Saul](https://saul.pw), the original spec creator, on a shape for a version 4 of the format. Then [Alex DeJarnett](https://github.com/alexdej), [flat-tiger](https://github.com/flat-tiger) (yep) and [Michael Camilleri](https://github.com/pyrmont) got involved in trying to really firm up the spec. I've been treating it as a release candidate as of last week.
+
+This new xd version means we (Puzzmo) don't have a forked implementation, and I think we've really worked through the problem domain very thoroughly and have a really great, readable way to describe all of the Crosswords which have been archived by [gxd](https://xd.saul.pw), and all of the ones in the Puzzmo database.
+
+## Allowing a Second Language in The Stack
 
 - Accepting Rust as a 2nd language
 
