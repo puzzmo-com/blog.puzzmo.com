@@ -1,0 +1,56 @@
+/* Colours come from the blog's outlook-hayesy-beta theme. These are the few it doesn't have: darker or paler takes on
+   its own, for lines which need to stand out (or not) against its tans. */
+:root { color-scheme: light; --line: #7a5630; --dim: #e2cbab; --added: #2f8f57; --changed: #b98500; --gone: #f0a9a9; --pmmg: #f58fa0; }
+@font-face { font-family: "League Spartan"; src: url("../fonts/LeagueSpartanVariable.ttf"); font-weight: 100 900; }
+
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; font: 16px/1.4 "League Spartan", system-ui, sans-serif; color: var(--theme-fg); background: var(--theme-a_bg); }
+button, .full { font: inherit; line-height: 1.3; color: inherit; background: var(--theme-a_bgAlt); border: 1.5px solid var(--theme-g_outline); border-radius: 6px; padding: 6px 11px 4px; cursor: pointer; text-decoration: none; }
+button:hover, .full:hover { background: var(--theme-a_table); }
+:focus-visible { outline: 3px solid var(--theme-player); outline-offset: 2px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 14px; border-bottom: 1.5px solid var(--theme-g_outline); background: var(--theme-a_table); }
+h1 { font-size: 20px; font-weight: 800; margin: 0; line-height: 1; }
+.embedded h1 { position: absolute; clip-path: inset(50%); }
+html:not(.embedded) .full { display: none; }
+.views { display: flex; }
+.views button { border-radius: 0; margin-left: -1.5px; }
+.views button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.views button:last-child { border-radius: 0 6px 6px 0; }
+.views button[aria-pressed="true"], .tags button[aria-pressed="true"] { background: var(--theme-g_outline); color: var(--theme-g_textLight); }
+.tags, .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags button { display: flex; align-items: center; gap: 7px; }
+.tags svg, aside svg { width: 14px; height: 14px; flex: none; margin-top: -2px; }
+.tags button[aria-pressed="true"] .mark { stroke: var(--theme-g_textLight); }
+.tools { margin-left: auto; }
+
+main { flex: 1; min-height: 0; position: relative; display: grid; }
+.canvas { overflow: auto; min-width: 0; }
+.canvas > svg { display: block; margin: 0 auto; }
+
+/* A card over the diagram, or a sidebar when the window has room for one */
+aside { display: none; position: absolute; bottom: 14px; right: 26px; width: 310px; max-height: calc(100% - 28px); overflow-y: auto; padding: 16px 18px; background: var(--theme-a_bgAlt); border: 1.5px solid var(--theme-g_outline); border-radius: 8px; }
+aside.needed { display: block; }
+aside.on-left { right: auto; left: 14px; }
+aside h2 { font-size: 22px; font-weight: 800; margin: 0 0 6px; line-height: 1.1; }
+aside h3 { font-size: 16px; font-weight: 700; margin: 16px 0 2px; }
+aside p { margin: 0 0 10px; }
+aside ul { list-style: none; margin: 0; padding: 0; }
+aside li button { width: 100%; text-align: left; border: 0; padding: 5px 8px 3px; margin-left: -8px; background: none; }
+aside .back { float: right; margin: -4px -6px 4px 10px; }
+aside .meta { opacity: .7; }
+aside .taglist { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; }
+aside .taglist span { display: inline-flex; align-items: center; gap: 6px; }
+aside h3[class^="is-"] { display: inline-block; padding: 4px 8px 2px; border-radius: 4px; }
+.is-added { background: var(--theme-alt1); } .is-removed { background: var(--gone); } .is-changed { background: var(--theme-subBrand); }
+
+@media (min-width: 1500px) {
+  main { grid-template-columns: minmax(0, 1fr) 330px; }
+  aside, aside.on-left { display: block; position: static; width: auto; max-height: none; border-width: 0 0 0 1.5px; border-radius: 0; }
+}
+@media (max-width: 640px) {
+  header { gap: 8px; padding: 8px; }
+  .tools { margin-left: 0; }
+  #download { display: none; }
+  aside, aside.on-left { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 55%; }
+}

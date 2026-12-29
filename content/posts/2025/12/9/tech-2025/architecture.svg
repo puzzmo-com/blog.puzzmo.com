@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1842 2016" width="1842" height="2016" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Puzzmo Architecture</title>
+  <desc id="arch-desc">How a user's requests reach Vercel, the Azure CDN and services hosted on Render, and how the API, jobs and crons use Faktory, the data layer and external vendors.</desc>
+  <style>
+    text { font: 400 14px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e1e1e; text-anchor: middle; dominant-baseline: central; }
+    .tagtext { font-size: 15px; }
+    .name { font-style: italic; font-size: 13px; text-anchor: start; }
+    .line { fill: none; stroke: #757575; stroke-width: 3.5; stroke-linecap: round; }
+    .through { stroke-dasharray: 12 7; stroke-linecap: butt; }
+    .gap { fill: #f5f5f5; }
+    .frame { fill: #f5f5f5; stroke: #b3b3b3; stroke-width: 2; }
+    .section { fill: none; stroke: #1e1e1e; stroke-width: 1.75; stroke-dasharray: 12 7; }
+    .group { fill: none; stroke: #b3b3b3; stroke-width: 1.75; }
+    .tag { fill: #b3b3b3; stroke: #9a9a9a; }
+    .box { fill: #fff; stroke: #757575; stroke-width: 3.5; }
+    .proxy { stroke-dasharray: 12 7; }
+    .cyl { fill: #fff; stroke: #757575; stroke-width: 3.5; }
+    .dark { fill: #fafafa; stroke: #1e1e1e; }
+    .service { fill: #f9fbfa; stroke: #2c2c2c; stroke-width: 2.5; }
+    .back { fill: #e6e8e7; stroke: #5a5a5a; }
+  </style>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#d0d0d0"/></pattern>
+    <marker id="arrow" viewBox="-14 -12 16 24" refX="0" refY="0" markerWidth="16" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto" overflow="visible">
+      <path d="M-10 -10 L0 0 L-10 10" fill="none" stroke="#757575" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <g id="code" fill="none" stroke="#4a4a4a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="49" height="39" rx="3" fill="#f2f2f2"/>
+      <path d="M0 11 H49"/>
+      <path d="M6 5.5h.01M11 5.5h.01M16 5.5h.01" stroke-width="2.5"/>
+      <path d="M18 19 L12 25 L18 31 M31 19 L37 25 L31 31 M27 18 L22 32" stroke="#8a8a8a" stroke-width="2.25"/>
+    </g>
+  </defs>
+
+  <rect width="1842" height="2016" fill="#f5f5f5"/>
+  <rect width="1842" height="2016" fill="url(#dots)"/>
+  <rect class="frame" x="34" y="34" width="1774" height="1948" rx="10"/>
+  <rect class="tag" x="34" y="6" width="164" height="22" rx="5"/>
+  <text class="tagtext" x="116" y="17">Puzzmo Architecture</text>
+
+  <!-- Sections -->
+  <g>
+    <rect class="section" x="888" y="74" width="239" height="235" rx="8"/>
+    <rect class="tag" x="890" y="77" width="57" height="22" rx="5"/>
+    <text class="tagtext" x="918.5" y="88">Azure</text>
+    <rect class="section" x="701" y="401" width="346" height="519" rx="8"/>
+    <rect class="tag" x="703" y="404" width="60" height="22" rx="5"/>
+    <text class="tagtext" x="733" y="415">Vercel</text>
+    <rect class="section" x="1476" y="501" width="185" height="359" rx="8"/>
+    <rect class="tag" x="1478" y="504" width="136" height="22" rx="5"/>
+    <text class="tagtext" x="1546" y="515">External Vendors</text>
+    <rect class="section" x="354" y="1062" width="1427" height="893" rx="8"/>
+    <rect class="tag" x="356" y="1065" width="66" height="22" rx="5"/>
+    <text class="tagtext" x="389" y="1076">Render</text>
+    <rect class="group" x="835" y="1363" width="933" height="338" rx="8"/>
+    <rect class="tag" x="837" y="1366" width="92" height="22" rx="5"/>
+    <text class="tagtext" x="883" y="1377">Data Layer</text>
+    <rect class="group" x="982" y="1387" width="225" height="291" rx="8"/>
+    <rect class="tag" x="984" y="1390" width="96" height="22" rx="5"/>
+    <text class="tagtext" x="1032" y="1401">Puzzmo DB</text>
+    <rect class="group" x="1222" y="1387" width="262" height="291" rx="8"/>
+    <rect class="tag" x="1224" y="1390" width="152" height="22" rx="5"/>
+    <text class="tagtext" x="1300" y="1401">Puzzmo Replica DB</text>
+    <rect class="group" x="1518" y="1387" width="226" height="291" rx="8"/>
+    <rect class="tag" x="1520" y="1390" width="112" height="22" rx="5"/>
+    <text class="tagtext" x="1576" y="1401">Wordvault DB</text>
+    <path class="line" d="M967 1386 L967 1679"/>
+    <path class="line" d="M1501 1386 L1501 1679"/>
+  </g>
+
+  <!-- Vercel -->
+  <g>
+    <rect class="box" x="741" y="427" width="214" height="94" rx="4"/>
+    <text x="848.0" y="454">Static Files</text>
+    <text x="848.0" y="494">index / images / fonts / etc</text>
+    <rect class="box" x="741" y="541" width="214" height="93" rx="4"/>
+    <text x="848.0" y="587.5">Redirects</text>
+    <rect class="box proxy" x="741" y="654" width="214" height="94" rx="4"/>
+    <text x="848.0" y="701">Rewrites / Reverse Proxy</text>
+    <rect class="box" x="741" y="768" width="214" height="93" rx="4"/>
+    <text x="848.0" y="794.5">Middleware</text>
+    <text x="848.0" y="834.5">oembed injection / geo ip</text>
+  </g>
+
+  <!-- User to CDN and Vercel -->
+  <g>
+    <path class="line" d="M74 604 L74 212 Q74 192 94 192 L927 192" marker-end="url(#arrow)"/>
+    <rect class="gap" x="360" y="170" width="202" height="44"/>
+    <text x="461" y="182">cdn.puzzmo.com /</text>
+    <text x="461" y="202">puzmo.blob.core.windows.net</text>
+    <path class="line" d="M106 634 L402 634"/>
+    <path class="line" d="M401 634 L401 634 Q421 634 421 614 L421 494 Q421 474 441 474 L733 474" marker-end="url(#arrow)"/>
+    <path class="line" d="M401 634 L401 634 Q421 634 421 614 L421 607 Q421 587 441 587 L733 587" marker-end="url(#arrow)"/>
+    <path class="line" d="M401 634 L401 634 Q421 634 421 654 L421 664 Q421 684 441 684 L739 684"/>
+    <path class="line through" d="M741 684 L955 684"/>
+    <path class="line" d="M401 634 L401 634 Q421 634 421 654 L421 703 Q421 723 441 723 L739 723"/>
+    <path class="line through" d="M741 723 L955 723"/>
+    <path class="line" d="M401 634 L401 634 Q421 634 421 654 L421 794 Q421 814 441 814 L733 814" marker-end="url(#arrow)"/>
+    <rect class="gap" x="211" y="622" width="94" height="24"/>
+    <text x="258" y="634">puzzmo.com</text>
+    <rect class="gap" x="559" y="672" width="52" height="24"/>
+    <text x="585" y="684">/_cdn/</text>
+    <rect class="gap" x="547" y="711" width="80" height="24"/>
+    <text x="587" y="723">/_api/prod/</text>
+    <rect class="gap" x="489" y="782" width="172" height="64"/>
+    <text x="575" y="794">/play</text>
+    <text x="575" y="814">/puzzle</text>
+    <text x="575" y="834">/_api/prod/can-subscribe</text>
+  </g>
+
+  <!-- Reverse proxy to CDN and API -->
+  <g>
+    <path class="line" d="M957 684 L988 684 Q1008 684 1008 664 L1008 273" marker-end="url(#arrow)"/>
+    <rect class="gap" x="907" y="342" width="202" height="24"/>
+    <text x="1008" y="354">puzmo.blob.core.windows.net</text>
+    <path class="line" d="M957 723 L988 723 Q1008 723 1008 743 L1008 948 Q1008 968 988 968 L783 968 Q763 968 763 988 L763 1137" marker-end="url(#arrow)"/>
+    <rect class="gap" x="674" y="1005" width="178" height="24"/>
+    <text x="763" y="1017">puzzmo-api.onrender.com</text>
+  </g>
+
+  <!-- User to Render -->
+  <g>
+    <path class="line" d="M74 662 L74 1283 Q74 1303 94 1303 L380 1303" marker-end="url(#arrow)"/>
+    <rect class="gap" x="137" y="1291" width="136" height="24"/>
+    <text x="205" y="1303">studio.puzzmo.com</text>
+    <path class="line" d="M74 662 L74 1384 Q74 1404 94 1404 L380 1404" marker-end="url(#arrow)"/>
+    <rect class="gap" x="122" y="1392" width="168" height="24"/>
+    <text x="206" y="1404">thumbnails.puzzmo.com</text>
+    <path class="line" d="M74 662 L74 1701 Q74 1721 94 1721 L380 1721" marker-end="url(#arrow)"/>
+    <rect class="gap" x="117" y="1709" width="166" height="24"/>
+    <text x="200" y="1721">multiplayer.puzzmo.com</text>
+    <path class="line" d="M74 662 L74 1842 Q74 1862 94 1862 L380 1862" marker-end="url(#arrow)"/>
+    <rect class="gap" x="105" y="1850" width="194" height="24"/>
+    <text x="202" y="1862">grafana-h4wg.onrender.com</text>
+  </g>
+
+  <!-- Services calling the API -->
+  <g>
+    <path class="line" d="M542 1303 L743 1303 Q763 1303 763 1283 L763 1246" marker-end="url(#arrow)"/>
+    <path class="line" d="M577 1404 L743 1404 Q763 1404 763 1384 L763 1246" marker-end="url(#arrow)"/>
+    <path class="line" d="M585 1505 L743 1505 Q763 1505 763 1485 L763 1246" marker-end="url(#arrow)"/>
+    <path class="line" d="M743 1862 L743 1862 Q763 1862 763 1842 L763 1246" marker-end="url(#arrow)"/>
+    <path class="line" d="M688 1191 L681 1191 Q661 1191 661 1211 L661 1589 Q661 1609 641 1609 L486 1609 Q466 1609 466 1629 L466 1674" marker-end="url(#arrow)"/>
+    <path class="line" d="M551 1721 L609 1721" marker-end="url(#arrow)"/>
+    <path class="line" d="M555 1862 L609 1862" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- API, jobs and crons to CDN and vendors -->
+  <g>
+    <path class="line" d="M838 1176 L894 1176 Q914 1176 914 1156 L914 1108 Q914 1088 934 1088 L1161 1088 Q1181 1088 1181 1068 L1181 212 Q1181 192 1161 192 L1089 192" marker-end="url(#arrow)"/>
+    <path class="line" d="M1301 1144 L1301 1108 Q1301 1088 1281 1088 L1201 1088 Q1181 1088 1181 1068 L1181 1040"/>
+    <path class="line" d="M1509 1144 L1509 1108 Q1509 1088 1489 1088 L1201 1088 Q1181 1088 1181 1068 L1181 1040"/>
+    <path class="line" d="M1181 604 L1181 594 Q1181 574 1201 574 L1494 574" marker-end="url(#arrow)"/>
+    <rect class="gap" x="1251" y="562" width="182" height="24"/>
+    <text x="1342" y="574">Payment Processing (Web)</text>
+    <path class="line" d="M1181 684 L1181 674 Q1181 654 1201 654 L1494 654" marker-end="url(#arrow)"/>
+    <rect class="gap" x="1258" y="642" width="176" height="24"/>
+    <text x="1346" y="654">Payment Processing (iOS)</text>
+    <path class="line" d="M1181 764 L1181 754 Q1181 734 1201 734 L1494 734" marker-end="url(#arrow)"/>
+    <rect class="gap" x="1279" y="722" width="128" height="24"/>
+    <text x="1343" y="734">E-mail / Marketing</text>
+    <path class="line" d="M1181 844 L1181 834 Q1181 814 1201 814 L1494 814" marker-end="url(#arrow)"/>
+    <rect class="gap" x="1291" y="802" width="108" height="24"/>
+    <text x="1345" y="814">Error Reporting</text>
+  </g>
+
+  <!-- API, jobs and crons to Faktory -->
+  <g>
+    <path class="line" d="M840 1191 L1014 1191" marker-end="url(#arrow)"/>
+    <path class="line" d="M1229 1191 L1154 1191" marker-end="url(#arrow)"/>
+    <path class="line" d="M1461 1149 L1461 1149 Q1461 1131 1441 1131 L1001 1131 Q981 1131 981 1151 L981 1171 Q981 1191 1001 1191 L1014 1191" marker-end="url(#arrow)"/>
+    <path class="line" d="M1251 1149 L1251 1149 Q1251 1131 1231 1131 L1200 1131"/>
+  </g>
+
+  <!-- API, jobs and crons to the data layer -->
+  <g>
+    <path class="line" d="M840 1191 L840 1191 Q848 1191 848 1211 L848 1295 Q848 1315 868 1315 L1281 1315 Q1301 1315 1301 1335 L1301 1356" marker-end="url(#arrow)"/>
+    <path class="line" d="M1301 1238 L1301 1356" marker-end="url(#arrow)"/>
+    <path class="line" d="M1509 1238 L1509 1295 Q1509 1315 1489 1315 L1321 1315 Q1301 1315 1301 1335 L1301 1356" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Azure -->
+  <g>
+    <path class="cyl" d="M934 138 A73.5 20 0 0 1 1081 138 V245 A73.5 20 0 0 1 934 245 Z"/>
+    <path class="cyl" d="M934 138 A73.5 20 0 0 0 1081 138"/>
+    <text x="1007.5" y="189">CDN</text>
+    <text x="1007.5" y="209">Fonts / Images /</text>
+    <text x="1007.5" y="229">Game Builds / Etc.</text>
+  </g>
+
+  <!-- External vendors -->
+  <g>
+    <rect class="box" x="1502" y="541" width="147" height="67" rx="4"/>
+    <text x="1575.5" y="574.5">Stripe</text>
+    <rect class="box" x="1502" y="621" width="147" height="67" rx="4"/>
+    <text x="1575.5" y="654.5">RevenueCat</text>
+    <rect class="box" x="1502" y="701" width="147" height="67" rx="4"/>
+    <text x="1575.5" y="734.5">Sailthru</text>
+    <rect class="box" x="1502" y="781" width="147" height="67" rx="4"/>
+    <text x="1575.5" y="814.5">Sentry</text>
+  </g>
+
+  <!-- Render services -->
+  <g>
+    <rect class="service back" x="706" y="1155" width="123" height="79" rx="6"/>
+    <rect class="service" x="698" y="1147" width="123" height="79" rx="6"/>
+    <use href="#code" x="718" y="1167"/>
+    <text class="name" x="780" y="1186.5">API</text>
+    <rect class="service" x="1235" y="1151" width="133" height="79" rx="6"/>
+    <use href="#code" x="1255" y="1171"/>
+    <text class="name" x="1317" y="1190.5">JOBS</text>
+    <rect class="service" x="1436" y="1151" width="146" height="79" rx="6"/>
+    <use href="#code" x="1456" y="1171"/>
+    <text class="name" x="1518" y="1190.5">CRONS</text>
+    <path class="cyl" d="M1126 1157 H1041 A20 33.5 0 0 0 1041 1224 H1126"/>
+    <ellipse class="cyl" cx="1126" cy="1190.5" rx="20" ry="33.5"/>
+    <text x="1067" y="1191">Faktory</text>
+    <rect class="service" x="387" y="1263" width="149" height="79" rx="6"/>
+    <use href="#code" x="407" y="1283"/>
+    <text class="name" x="469" y="1302.5">STUDIO</text>
+    <rect class="service" x="387" y="1364" width="184" height="79" rx="6"/>
+    <use href="#code" x="407" y="1384"/>
+    <text class="name" x="469" y="1403.5">THUMBNAILS</text>
+    <rect class="service" x="387" y="1465" width="192" height="79" rx="6"/>
+    <use href="#code" x="407" y="1485"/>
+    <text class="name" x="469" y="1504.5">BSKY LABELER</text>
+    <rect class="service" x="387" y="1681" width="158" height="80" rx="6"/>
+    <use href="#code" x="407" y="1701"/>
+    <text class="name" x="469" y="1721">NAKAMA</text>
+    <rect class="service" x="387" y="1822" width="162" height="79" rx="6"/>
+    <use href="#code" x="407" y="1842"/>
+    <text class="name" x="469" y="1861.5">GRAFANA</text>
+    <path class="cyl dark" d="M615 1682 A60.5 20 0 0 1 736 1682 V1760 A60.5 20 0 0 1 615 1760 Z"/>
+    <path class="cyl dark" d="M615 1682 A60.5 20 0 0 0 736 1682"/>
+    <text x="675.5" y="1728">Postgres</text>
+    <text x="675.5" y="1748">Nakama</text>
+    <path class="cyl" d="M615 1822 A60.5 20 0 0 1 736 1822 V1901 A60.5 20 0 0 1 615 1901 Z"/>
+    <path class="cyl" d="M615 1822 A60.5 20 0 0 0 736 1822"/>
+    <text x="675.5" y="1878">Prometheus</text>
+  </g>
+
+  <!-- Data layer -->
+  <g>
+    <path class="cyl" d="M861 1468 A44 20 0 0 1 949 1468 V1602 A44 20 0 0 1 861 1602 Z"/>
+    <path class="cyl" d="M861 1468 A44 20 0 0 0 949 1468"/>
+    <text x="905.0" y="1542">Redis</text>
+    <text x="905.0" y="1562">Caching</text>
+    <rect class="service back" x="1008" y="1465" width="180" height="80" rx="6"/>
+    <rect class="service" x="1000" y="1457" width="180" height="80" rx="6"/>
+    <use href="#code" x="1020" y="1477"/>
+    <text class="name" x="1082" y="1497">PGBOUNCER</text>
+    <path class="line" d="M1094 1555 L1094 1578" marker-end="url(#arrow)"/>
+    <path class="cyl dark" d="M1001 1605 A93.5 20 0 0 1 1188 1605 V1645 A93.5 20 0 0 1 1001 1645 Z"/>
+    <path class="cyl dark" d="M1001 1605 A93.5 20 0 0 0 1188 1605"/>
+    <text x="1094.5" y="1646">Postgres</text>
+    <rect class="service back" x="1248" y="1465" width="180" height="80" rx="6"/>
+    <rect class="service" x="1240" y="1457" width="180" height="80" rx="6"/>
+    <use href="#code" x="1260" y="1477"/>
+    <text class="name" x="1322" y="1497">PGBOUNCER</text>
+    <path class="line" d="M1334 1555 L1334 1578" marker-end="url(#arrow)"/>
+    <path class="cyl dark" d="M1241 1605 A93.5 20 0 0 1 1428 1605 V1645 A93.5 20 0 0 1 1241 1645 Z"/>
+    <path class="cyl dark" d="M1241 1605 A93.5 20 0 0 0 1428 1605"/>
+    <text x="1334.5" y="1646">Postgres</text>
+    <rect class="service back" x="1544" y="1465" width="180" height="80" rx="6"/>
+    <rect class="service" x="1536" y="1457" width="180" height="80" rx="6"/>
+    <use href="#code" x="1556" y="1477"/>
+    <text class="name" x="1618" y="1497">PGBOUNCER</text>
+    <path class="line" d="M1630 1555 L1630 1578" marker-end="url(#arrow)"/>
+    <path class="cyl dark" d="M1537 1605 A93.5 20 0 0 1 1724 1605 V1645 A93.5 20 0 0 1 1537 1645 Z"/>
+    <path class="cyl dark" d="M1537 1605 A93.5 20 0 0 0 1724 1605"/>
+    <text x="1630.5" y="1646">Postgres</text>
+    <path class="line" d="M1195 1625 L1235 1625" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- User -->
+  <g>
+    <g stroke="#2c2c2c" stroke-width="2" stroke-linejoin="round">
+      <path d="M68 648 h12 l1 6 h-14 z" fill="#d0d0d0"/>
+      <rect x="60" y="653" width="28" height="5" rx="2.5" fill="#d0d0d0"/>
+      <rect x="47" y="610" width="54" height="40" rx="4" fill="#fafafa"/>
+    </g>
+    <path d="M48 643 h52 v3 a3 3 0 0 1 -3 3 h-46 a3 3 0 0 1 -3 -3 z" fill="#d0d0d0"/>
+    <circle cx="74" cy="624" r="5.5" fill="#8f9294"/>
+    <path d="M65 638 q0 -7 9 -7 q9 0 9 7 z" fill="#8f9294"/>
+  </g>
+</svg>

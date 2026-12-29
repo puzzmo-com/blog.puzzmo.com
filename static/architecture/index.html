@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Puzzmo Architecture, 2025 to 2026</title>
+    <link rel="stylesheet" href="../themes/outlook-hayesy-beta.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Puzzmo Architecture</h1>
+      <div class="views" role="group" aria-label="Version">
+        <button data-view="2025">2025</button>
+        <button data-view="diff">What changed</button>
+        <button data-view="2026">2026</button>
+      </div>
+      <div class="tags" role="group" aria-label="Show systems used by"></div>
+      <div class="tools">
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="zoom-fit">Fit</button>
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="download">Save SVG</button>
+        <a class="full" href="index.html" target="_blank" rel="noopener">Full page</a>
+      </div>
+    </header>
+    <main>
+      <div class="canvas" tabindex="-1"></div>
+      <aside aria-live="polite"></aside>
+    </main>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

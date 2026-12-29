@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Puzzmo draws another player's Freecell board</title>
+    <link rel="stylesheet" href="../themes/outlook-hayesy-beta.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="freecell.css" />
+  </head>
+  <body>
+    <p class="hidden">
+      Three steps. 1: another player moves a card in Freecell, and their board is sent as a short string. 2: in your browser, the game's
+      sandboxed code turns that string into a scene, with a node for each card. Only the cards which moved, or were uncovered, are
+      different. 3: Puzzmo matches the cards by key, slides the ones with a new place, and swaps the picture of any which were uncovered.
+    </p>
+    <main>
+      <section class="lane" id="play">
+        <h2><b>1</b>Their browser</h2>
+        <p>Another player moves a card.</p>
+        <div class="board"><canvas role="img" aria-label="The other player's Freecell board"></canvas></div>
+        <p class="foot">Only a string gets sent:<code id="input"></code></p>
+      </section>
+
+      <section class="lane" id="draw">
+        <h2><b>3</b>Your browser</h2>
+        <p>Puzzmo animates what changed.</p>
+        <div class="board"><canvas role="img" aria-label="The same board, as Puzzmo draws it for you"></canvas></div>
+        <p class="foot" id="moving"></p>
+      </section>
+
+      <div class="arrow" id="sent" aria-hidden="true"><i></i></div>
+      <div class="arrow" id="returned" aria-hidden="true"><i></i></div>
+
+      <section class="lane" id="scene">
+        <h2><b>2</b>Sandboxed game code</h2>
+        <p>In your browser, the game turns that into a scene with a node for each card. These ones changed:</p>
+        <ul></ul>
+        <p class="foot" id="sprites"></p>
+      </section>
+    </main>
+    <footer>
+      <button id="toggle">Pause</button>
+      <span id="hint"></span>
+    </footer>
+    <script src="freecell-deals.js"></script>
+    <script src="freecell-scene.js"></script>
+    <script src="freecell.js"></script>
+  </body>
+</html>

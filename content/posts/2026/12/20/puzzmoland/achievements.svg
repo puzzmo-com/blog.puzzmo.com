@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 668" width="760" height="668" role="img" aria-labelledby="ach-title ach-desc">
+  <title id="ach-title">How a Puzzmoland achievement unlocks</title>
+  <desc id="ach-desc">Nine steps. 1: the game starts a round. 2: the API opens it and stamps the start time. 3: the game logs each move, sent up every 5 seconds. 4: the round closes on a win, a new game or a quiet day. 5: the game's private server bundle replays the log in a sandbox, and an invalid log earns nothing. 6: the bundle reports facts about the round. 7: the API adds the facts to running totals. 8: the API checks every live rule, which it reads from the database. 9: unlocks from a win show as toasts over the game. Some achievements are also checked mid-round, running steps 5, 6, 8 and 9 as the log comes in.</desc>
+  <style>
+    /* The blog's outlook-hayesy-beta colours, as in /architecture. An image can't read the page's variables, so they're written out */
+    text { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #000; }
+    .title { font-size: 15px; font-weight: 700; }
+    .code { font: 400 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #5e390f; }
+    .chip { fill: #fae8d3; }
+    .lanetext { font-size: 14px; font-weight: 600; }
+    .num { font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .badge { fill: #f58fa0; }
+    .lane { fill: #fae8d3; stroke: #b99368; stroke-width: 2; }
+    .tag { fill: #dab98c; }
+    .box { fill: #fff; stroke: #5e390f; stroke-width: 2.5; }
+    .rim { fill: none; }
+    .line { fill: none; stroke: #7a5630; stroke-width: 3; stroke-linecap: round; }
+    .read { stroke-dasharray: 7 6; stroke-linecap: butt; }
+    .note { fill: #fff; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="-12 -10 14 20" refX="0" refY="0" markerWidth="14" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto" overflow="visible">
+      <path d="M-8 -8 L0 0 L-8 8" fill="none" stroke="#7a5630" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="668" fill="#fef5e8"/>
+
+  <!-- Where each step runs -->
+  <rect class="lane" x="14" y="14" width="232" height="594"/>
+  <rect class="tag" x="16" y="16" width="108" height="24" rx="5"/>
+  <text class="lanetext" x="26" y="33">Your browser</text>
+  <rect class="lane" x="264" y="14" width="232" height="594"/>
+  <rect class="tag" x="266" y="16" width="100" height="24" rx="5"/>
+  <text class="lanetext" x="276" y="33">Puzzmo API</text>
+  <rect class="lane" x="514" y="154" width="232" height="300"/>
+  <rect class="tag" x="516" y="156" width="174" height="24" rx="5"/>
+  <text class="lanetext" x="526" y="173">Sandboxed game code</text>
+  <rect class="lane" x="514" y="470" width="232" height="138"/>
+  <rect class="tag" x="516" y="472" width="80" height="24" rx="5"/>
+  <text class="lanetext" x="526" y="489">Database</text>
+
+  <!-- Arrows -->
+  <path class="line" d="M236 108 L271 108" marker-end="url(#arrow)"/>
+  <path class="line" d="M130 162 L130 187" marker-end="url(#arrow)"/>
+  <path class="line" d="M236 244 L271 244" marker-end="url(#arrow)"/>
+  <path class="line" d="M486 244 L521 244" marker-end="url(#arrow)"/>
+  <path class="line" d="M630 298 L630 331" marker-end="url(#arrow)"/>
+  <path class="line" d="M524 388 L489 388" marker-end="url(#arrow)"/>
+  <path class="line" d="M380 442 L380 487" marker-end="url(#arrow)"/>
+  <path class="line read" d="M524 550 L489 550" marker-end="url(#arrow)"/>
+  <path class="line" d="M274 544 L239 544" marker-end="url(#arrow)"/>
+
+  <!-- 1 -->
+  <rect class="box" x="24" y="54" width="212" height="108" rx="6"/>
+  <rect class="badge" x="34" y="45" width="26" height="19" rx="4"/><text class="num" x="47" y="58.8">1</text>
+  <text class="title" x="36" y="80">Start a round</text>
+  <text x="36" y="106">The game tells Puzzmo which</text>
+  <text x="36" y="124">puzzle is being played.</text>
+
+  <!-- 2 -->
+  <rect class="box" x="274" y="54" width="212" height="108" rx="6"/>
+  <rect class="badge" x="284" y="45" width="26" height="19" rx="4"/><text class="num" x="297" y="58.8">2</text>
+  <text class="title" x="286" y="80">Open the round</text>
+  <text x="286" y="106">The server stamps its own</text>
+  <text x="286" y="124">start time and closes any</text>
+  <text x="286" y="142">round left open.</text>
+
+  <!-- 3 -->
+  <rect class="box" x="24" y="190" width="212" height="108" rx="6"/>
+  <rect class="badge" x="34" y="181" width="26" height="19" rx="4"/><text class="num" x="47" y="194.8">3</text>
+  <text class="title" x="36" y="216">Log every move</text>
+  <rect class="chip" x="36" y="229" width="157" height="19" rx="4"/><text class="code" x="42" y="242">[1200, "move", 3, 7]</text>
+  <text x="36" y="265">Sent up every 5 seconds, with</text>
+  <text x="36" y="283">no mention of achievements.</text>
+
+  <!-- 4 -->
+  <rect class="box" x="274" y="190" width="212" height="108" rx="6"/>
+  <rect class="badge" x="284" y="181" width="26" height="19" rx="4"/><text class="num" x="297" y="194.8">4</text>
+  <text class="title" x="286" y="216">Close the round</text>
+  <text x="286" y="242">A win ends it. So does</text>
+  <text x="286" y="260">starting another, or a day</text>
+  <text x="286" y="278">without hearing anything.</text>
+
+  <!-- 5 -->
+  <rect class="box" x="524" y="190" width="212" height="108" rx="6"/>
+  <rect class="badge" x="534" y="181" width="26" height="19" rx="4"/><text class="num" x="547" y="194.8">5</text>
+  <text class="title" x="536" y="216">Replay the log</text>
+  <text x="536" y="242">The game's private server</text>
+  <text x="536" y="260">bundle plays it again. An</text>
+  <text x="536" y="278">invalid log earns nothing.</text>
+
+  <!-- 6 -->
+  <rect class="box" x="524" y="334" width="212" height="108" rx="6"/>
+  <rect class="badge" x="534" y="325" width="26" height="19" rx="4"/><text class="num" x="547" y="338.8">6</text>
+  <text class="title" x="536" y="360">Report the facts</text>
+  <text x="536" y="386">What happened, measured:</text>
+  <rect class="chip" x="536" y="395" width="178" height="19" rx="4"/><text class="code" x="542" y="408">{ won: true, undos: 0 }</text>
+
+  <!-- 7 -->
+  <rect class="box" x="274" y="334" width="212" height="108" rx="6"/>
+  <rect class="badge" x="284" y="325" width="26" height="19" rx="4"/><text class="num" x="297" y="338.8">7</text>
+  <text class="title" x="286" y="360">Add up the totals</text>
+  <text x="286" y="386">Yours and everyone's: for</text>
+  <text x="286" y="404">all time, for today and for</text>
+  <text x="286" y="422">this puzzle.</text>
+
+  <!-- 8 -->
+  <rect class="box" x="274" y="490" width="212" height="108" rx="6"/>
+  <rect class="badge" x="284" y="481" width="26" height="19" rx="4"/><text class="num" x="297" y="494.8">8</text>
+  <text class="title" x="286" y="516">Check every rule</text>
+  <text x="286" y="542">Facts and totals go in, new</text>
+  <text x="286" y="560">unlocks come out. One</text>
+  <text x="286" y="578">unlock can trigger another.</text>
+
+  <!-- 9 -->
+  <rect class="box" x="24" y="490" width="212" height="108" rx="6"/>
+  <rect class="badge" x="34" y="481" width="26" height="19" rx="4"/><text class="num" x="47" y="494.8">9</text>
+  <text class="title" x="36" y="516">Show the toast</text>
+  <text x="36" y="542">Unlocks from a win pop up</text>
+  <text x="36" y="560">above the game. It's the first</text>
+  <text x="36" y="578">the browser hears of them.</text>
+
+  <!-- The rules -->
+  <g>
+    <path class="box" d="M524 514 a106 9 0 0 1 212 0 V589 a106 9 0 0 1 -212 0 Z"/>
+    <path class="box rim" d="M524 514 a106 9 0 0 0 212 0"/>
+    <text x="536" y="541">Name, icon, tier and rule:</text>
+    <rect class="chip" x="536" y="548" width="128" height="37" rx="4"/><text class="code" x="542" y="561">round.won &amp;&amp;</text>
+    <text class="code" x="542" y="578">round.undos == 0</text>
+  </g>
+
+  <rect class="note" x="92" y="625" width="576" height="26" rx="8"/>
+  <text x="380" y="642" text-anchor="middle">Some achievements can pop mid-round: steps 5, 6, 8 and 9 also run as the log comes in.</text>
+</svg>

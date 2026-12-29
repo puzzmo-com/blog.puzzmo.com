@@ -1,0 +1,50 @@
+{{- /* For heavy embeds: the iframe only exists while it's on screen. loading="lazy" starts early and never stops.
+       themed="true" sends the page's background colour as ?bg=, which puzzmoland.puzzmo.com reads */ -}}
+{{- $src := .Get "src" -}}
+{{- /* A bare "example.com/page" gets its https:// here, as the markdown formatter mangles full URLs in shortcodes.
+       Local pages start with a / or a . */ -}}
+{{- if not (findRE `^([a-z]+:|/|\.)` $src) }}{{ $src = print "https://" $src }}{{ end -}}
+{{- $title := .Get "title" | default "Embedded page" -}}
+{{- $height := .Get "height" | default "480px" -}}
+<div
+  class="iframe-when-visible"
+  data-src="{{ $src }}"
+  data-title="{{ $title }}"
+  {{ if .Get "themed" }}data-themed{{ end }}
+  style="height: {{ $height | safeCSS }};"><noscript><a href="{{ $src }}">{{ $title }}</a></noscript></div>
+{{- if not (.Page.Scratch.Get "iframe-when-visible") }}
+{{- .Page.Scratch.Set "iframe-when-visible" true }}
+<style>
+  .iframe-when-visible { overflow: hidden; margin: 1.5rem 0; border: 1px solid var(--theme-g_outline, #ddd); border-radius: 8px; }
+  .iframe-when-visible iframe { display: block; width: 100%; height: 100%; margin: 0; border: 0; color-scheme: normal; opacity: 0; transition: opacity 200ms; }
+  /* So a finger landing on the embed still scrolls the page */
+  @media (pointer: coarse) { .iframe-when-visible iframe { pointer-events: none; } }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const start = (box) => {
+      if (box.querySelector("iframe")) return
+      const url = new URL(box.dataset.src, location.href)
+      const bg = getComputedStyle(box).getPropertyValue("--theme-a_bg").trim()
+      if ("themed" in box.dataset && bg) url.searchParams.set("bg", bg)
+      const iframe = document.createElement("iframe")
+      iframe.title = box.dataset.title
+      iframe.onload = () => (iframe.style.opacity = 1)
+      iframe.src = url
+      box.append(iframe)
+    }
+
+    // Starts with a tenth showing, stops once it's all gone, so it doesn't flicker at the edge
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) entry.target.querySelector("iframe")?.remove()
+          else if (entry.intersectionRatio >= 0.1) start(entry.target)
+        }
+      },
+      { threshold: [0, 0.1] },
+    )
+    document.querySelectorAll(".iframe-when-visible").forEach((box) => observer.observe(box))
+  })
+</script>
+{{- end }}

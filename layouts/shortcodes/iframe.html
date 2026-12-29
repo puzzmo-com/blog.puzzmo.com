@@ -1,8 +1,11 @@
 {{- $src := .Get "src" -}}
 {{- $title := .Get "title" | default "Embedded page" -}}
 {{- $height := .Get "height" | default "600px" -}}
+{{- /* wide="true" lets it spread past the article's column, up to the window's edges */ -}}
+{{- $width := "width: 100%;" -}}
+{{- if .Get "wide" }}{{ $width = "width: min(1320px, 100vw - 32px); max-width: none; position: relative; left: 50%; transform: translateX(-50%);" }}{{ end -}}
 <iframe
   src="{{ $src }}"
   title="{{ $title }}"
   loading="lazy"
-  style="display: block; width: 100%; height: {{ $height }}; border: 1px solid var(--theme-g_outline, #ddd); border-radius: 8px; background: transparent;"></iframe>
+  style="display: block; {{ $width | safeCSS }} height: {{ $height | safeCSS }}; border: 1px solid var(--theme-g_outline, #ddd); border-radius: 8px; background: transparent;"></iframe>
