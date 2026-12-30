@@ -143,23 +143,26 @@ Managing your game's metadata:
 Getting a game ready to launch:
 
 - `get_game_todo`: the game's checklist of platform features in suggested build order, with what's done and what to do next.
-- `set_game_features`: ticks features off that checklist, but only once they've actually shipped.
+- `set_game_features`: ticks features off that checklist once they've shipped, or un-ticks them.
 - `get_game_help`: returns the game's how-to-play page, whether it's still the template, and two Puzzmo help pages to model it on.
+- `get_playtest`: your game's playtest, which is up to 20 puzzles people can play from one link before the game is out, and who can open it.
+- `set_playtest`: picks the playtest's puzzles and their order, and whether it's open to anyone with the link or just your team and beta testers.
 
 Managing your daily puzzles:
 
-Puzzles
-
 - `get_puzzle_format`: recent puzzles as complete files, plus supported remixes, so new puzzles can be modelled on real ones.
-- `validate_puzzles`: checks puzzle files for size and front matter before upload; the puzzle content itself is left to the game's own parser.
+- `validate_puzzles`: checks puzzle files aren't empty or too big before upload; the puzzle content itself is left to the game's own parser.
 - `upload_puzzles`: adds puzzles to the end of the game's pool, scheduled in filename order and shown to players without further review.
 - `get_puzzle_schedule`: shows whether daily scheduling is running, what's queued, and which upcoming days have no puzzle.
 - `remove_pool_puzzles`: takes puzzles out of the pool before they're scheduled.
 
 Building a PMMG:
 
-We've been trying to ensure that that working with the MCP should be on par with using the Workshop UI for building a PMMG
+We've been trying to ensure that working with the MCP should be on par with using the Workshop UI for building a PMMG
 
+- `get_repeat_play`: how your game's repeat play is set up, where the team can play it, and what's stopping everyone else from playing it.
+- `set_repeat_play`: sets your game up for repeat play, or changes things like its opening dates, background, puzzle source and genres.
+- `use_repeat_play_pool_version`: switches players over to a new pool of puzzles, once you've uploaded it with the CLI.
 - `get_achievements_status`: what your game measures, every achievement with its rule and any problems with it, and what to do next.
 - `get_achievement_genres`: the genres which share achievements across games (like `cards`), and what your game needs to report for those to unlock.
 - `list_achievement_rounds`: the last ten rounds each team member played, how they ended and what they unlocked.
@@ -170,7 +173,7 @@ We've been trying to ensure that that working with the MCP should be on par with
 - `propose_achievements`: puts that file up for review in Workshop, like a pull request. Nothing reaches players until someone merges it.
 - `get_achievement_proposal`: reads back the reviewers' comments so the agent can make changes and propose again.
 
-I've found that can I often answer 'Did you ask Claude/Codex in that project?' when people ask me about how different parts of the leaderboard, user storage, completion sidebar info, tutorials etc.
+I've found that I can often answer 'Did you ask Claude/Codex in that project?' when people ask me about how different parts of the leaderboard, user storage, completion sidebar info, tutorials etc.
 
 ## The Crossword
 
@@ -195,6 +198,12 @@ I've been pretty adamant about only have TypeScript inside Puzzmo, I'm not deepl
 I tested the water a bit back in 2024 by making a "TypeScript type to Swift struct" conversion tool for the iOS native app. _Yes_, I was forced to include Swift in the codebase but that's basically non-negotiable for interacting with iOS. This was in the pre-Agent LLM days, so I had to learn all the tooling and culture for Rust myself.
 
 This was useful when I was reflecting that maybe we would need to build our JavaScript isolates system in a native language. Trying to evaluate JavaScript safely is tricky to do from _inside_ JavaScript, so maybe we have an isolates system which interacts with v8 from Rust? After exploring the space, I didn't go that route but it kinda broke my seal on mentally allowing Rust.
+
+The main place where we currently write our own Rust is in build scaffolding and codegen. I ported [sdl-codegen](https://github.com/puzzmo-com/sdl-codegen) to Rust, which reads Prisma files, GraphQL, TypeScript resolvers and JSON Schemas to really tighten the edges of the API. It used to take 20 odd seconds for a full run, and I had built dev servers for it but when you are doing a `git pull` you really need to do a clean slate run.
+
+So, `git pull`'s hooks went from 20s to under 1s - and that was fast enough to also add in a few more tasks like db migrations, yarn installs and the relay compiler. I wanted to avoid requiring us JavaScript folks from needing a full rust development environment in the monorepo so I have the build process actually happen inside our [open source repo](https://github.com/puzzmo-com/oss/blob/main/.github/workflows/publish-codegen.yml).
+
+## Games
 
 Scale: about 1,600 merged PRs, workspaces 19 → 35, Prisma models 78 → 105, and CLAUDE.md files 1 → 27.
 
