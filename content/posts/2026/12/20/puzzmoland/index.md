@@ -32,7 +32,7 @@ The data-models for Puzzmo really didn't anticipate a world where there isn't an
 
 As none of the games we planned to ship are curatorial we could re-use our existing puzzle pool system (basically blob storage with thousands of pre-generated puzzle definitions) to define the amount of possible puzzles (in Solitaire's case: shuffles.)
 
-Then we needed a new format for data storage: we don't really have a 'user <-> game' storage system, mainly just 'user <-> puzzle' (general gameplay state) and so we needed to figure out that infrastructure.
+Then we needed a new format for data storage: we don't really have a '`user <-> game`' storage system, mainly just '`user <-> puzzle`' (general gameplay state) and so we needed to figure out that infrastructure.
 
 Gary and I spec'd it out over a few days, and then he built the server side infra for it!
 
@@ -54,7 +54,9 @@ Achievements in (not) solitaire was a system that's got some complexity but is s
 - The client tells the server what is unlock, the server responds with info for a toast popup
 - The server tracks achievements when dealing with aggregate stats
 
-This is a good first iteration, it kept the achievements out of a quick ask of Claude and some network inspecting but it still had a lot of client-side trust, it tied the source code to the number of achievements and the server needed to understand the game code. Reasonable trade-offs for a one-off side project but not really a technique for making it a key platform feature.
+This is a good first iteration, it kept the achievements out of a quick ask of Claude and some network inspecting but it still had a lot of client-side trust, it tied the source code to the number of achievements and the server needed to understand the game code. Reasonable trade-offs for a one-off side project where the motivations are to keep people from trivially learning the whole list.
+
+On switching over to Puzzmo, I also had to balance the desire for our editorial team to be involved in the process, which meant adding an extra inflection point to the system that was powered by our database.
 
 So now:
 
@@ -129,3 +131,5 @@ I wanted to give Zach and [Andy](https://www.mobygames.com/person/230907/andrew-
 Given how successful (not) solitaire was we needed a path to have a user bring over their progress to Puzzmoland. This was both a lot of work, but also not. A lot of my work in this space was trying to figure out how the two very different systems could work together. In the end, because they both used the same game engine, I could rely on re-running each stored gameplay to fill up a user's fact buckets in Puzzmoland and then simply trust that the achievements unlocked were indeed legitimate and directly ported the unlocked state for our corresponding achievement definitions.
 
 This gave an around 90-95% parity, which is certainly good enough for most folks without breaking the back of the server-side implementation to try and replicate every possible feature of a freeform system.
+
+You can play Puzzmoland at <https://puzzmo.land>
