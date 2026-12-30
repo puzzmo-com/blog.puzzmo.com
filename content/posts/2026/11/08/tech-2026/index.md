@@ -22,6 +22,10 @@ Then there's just a bunch of stuff which has not really hit the public around pr
 
 Finally, there has been a substantial amount of work on the space of trying to allow more team members to be able to contribute code in spaces where previously it was out-of-reach due to technical constraints or stability concerns.
 
+## Puzzmoland
+
+There's a [full writeup on the infra for Puzzmoland here](/posts/2026/12/20/puzzmoland/).
+
 ## Backend Moves
 
 {{< iframe src="/architecture/index.html" title="Puzzmo's architecture in 2025 and 2026, and what changed" height="90vh" wide="true" >}}
@@ -205,9 +209,7 @@ So, `git pull`'s hooks went from 20s to under 1s - and that was fast enough to a
 
 ## Games
 
-Scale: about 1,600 merged PRs, workspaces 19 → 35, Prisma models 78 → 105, and CLAUDE.md files 1 → 27.
-
-Games;
+We shipped a bunch of games!
 
 - Headline shuffle (limited run)
 - Ribbit
@@ -215,14 +217,20 @@ Games;
 - Draw 2 Solitaire
 - Flipflop Solitaire
 - Freecell
+- notsolidaire.com
+
+We even ended support for a game:
 
 - Wordbind ended jan 15th
 
-- notsolidaire.com
-
-Partners:
+## Partners
 
 - ~4x more new partners than last year
 - MSN
 - USA Today
 - Ziosk
+Games;
+
+## State of Our Git
+
+Scale: about 1,600 merged PRs, workspaces 19 → 35, Prisma models 78 → 105, and CLAUDE.md files 1 → 27.
